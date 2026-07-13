@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "SkinCare AI",
+    "slug": "skincare-ai",
+    "version": "1.0.0",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTabletMode": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permitir acesso às suas fotos",
+          "cameraPermission": "Permitir acesso à câmera"
+        }
+      ]
+    ]
+  }
+}
