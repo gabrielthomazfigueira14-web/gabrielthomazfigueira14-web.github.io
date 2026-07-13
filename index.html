@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoTrack - Tecnologia Sustentável</title>
+  <style>
+    /* ======== ESTILO GLOBAL ======== */
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #f4f9f4;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background-color: #2e8b57;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    nav {
+      background-color: #3cb371;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      padding: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #dfffe0;
+      transform: scale(1.1);
+    }
+
+    section {
+      padding: 60px 20px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .banner {
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                  url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee') center/cover;
+      color: white;
+      padding: 120px 20px;
+    }
+
+    .banner h1 {
+      font-size: 2.8em;
+      animation: fadeIn 2s ease;
+    }
+
+    .banner p {
+      font-size: 1.3em;
+      margin-bottom: 20px;
+      animation: fadeIn 3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    button {
+      background-color: #3cb371;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #2e8b57;
+      transform: scale(1.05);
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+      margin: 20px;
+      padding: 20px;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .flex {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      background-color: #2e8b57;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+    }
+
+    input, textarea {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    textarea {
+      resize: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>EcoTrack</h1>
+  <p>Tecnologia Sustentável</p>
+</header>
+
+<nav>
+  <a href="#inicio">Início</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#funcionalidades">Funcionalidades</a>
+  <a href="#planos">Planos</a>
+  <a href="#contato">Contato</a>
+</nav>
+
+<section id="inicio" class="banner">
+  <h1>Transforme seus hábitos em impacto positivo 🌎</h1>
+  <p>Monitore, reduza e viva de forma sustentável</p>
+  <button onclick="scrollToSection('planos')">Comece Agora</button>
+</section>
+
+<section id="sobre">
+  <h2>Sobre Nós</h2>
+  <p>Promovemos um estilo de vida sustentável através da tecnologia.</p>
+  <p>Ser referência global em soluções digitais para o meio ambiente.</p>
+  <p>Valores: Inovação Verde, Transparência, Responsabilidade Ambiental.</p>
+</section>
+
+<section id="funcionalidades">
+  <h2>Funcionalidades</h2>
+  <div class="flex">
+    <div class="card">
+      <h3>Gratuito</h3>
+      <p>• Cálculo básico da pegada de carbono</p>
+      <p>• Dicas semanais</p>
+      <p>• Mapas de reciclagem</p>
+    </div>
+    <div class="card">
+      <h3>Premium</h3>
+      <p>• Relatórios detalhados mensais</p>
+      <p>• Consultoria personalizada</p>
+      <p>• Descontos sustentáveis</p>
+    </div>
+  </div>
+</section>
+
+<section id="planos">
+  <h2>Nossos Planos</h2>
+  <div class="flex">
+    <div class="card">
+      <h3>EcoTrack Free</h3>
+      <p>Gratuito – Comece sua jornada sustentável.</p>
+    </div>
+    <div class="card">
+      <h3>EcoTrack Premium</h3>
+      <p>R$ 19,90/mês – Acesso completo e benefícios exclusivos.</p>
+      <button>Assine Agora</button>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <h2>Contato</h2>
+  <form onsubmit="enviarFormulario(event)">
+    <input type="text" id="nome" placeholder="Nome" required><br>
+    <input type="email" id="email" placeholder="E-mail" required><br>
+    <textarea id="mensagem" placeholder="Mensagem" rows="5" required></textarea><br>
+    <button type="submit">Enviar</button>
+  </form>
+  <p id="status"></p>
+</section>
+
+<footer>
+  <p>© 2026 EcoTrack - Tecnologia Sustentável</p>
+</footer>
+
+<script>
+  // ======== ANIMAÇÃO DE SCROLL ========
+  const sections = document.querySelectorAll('section');
+  window.addEventListener('scroll', () => {
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) {
+        sec.classList.add('visible');
+      }
+    });
+  });
+
+  // ======== FUNÇÃO DE SCROLL ========
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ======== FORMULÁRIO INTERATIVO ========
+  function enviarFormulario(event) {
+    event.preventDefault();
+    const nome = document.getElementById('nome').value;
+    const status = document.getElementById('status');
+    status.textContent = `Obrigado, ${nome}! Sua mensagem foi enviada com sucesso 🌱`;
+    status.style.color = '#2e8b57';
+    event.target.reset();
+  }
+</script>
+
+</body>
+</html>
