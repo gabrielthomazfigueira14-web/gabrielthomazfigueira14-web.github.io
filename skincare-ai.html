@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkinCare AI - Cuidados da Pele</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      scroll-behavior: smooth;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 100%);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    header p {
+      font-size: 1.1em;
+      opacity: 0.95;
+    }
+
+    nav {
+      background: linear-gradient(90deg, #ff69b4 0%, #ff1493 100%);
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      padding: 15px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    nav a:hover {
+      background-color: rgba(255,255,255,0.2);
+      transform: translateY(-3px);
+    }
+
+    section {
+      padding: 80px 20px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+      min-height: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .banner {
+      background: linear-gradient(135deg, rgba(255,182,193,0.7) 0%, rgba(255,105,180,0.7) 100%),
+                  url('https://images.unsplash.com/photo-1607082349566-187f0b1b7a5b?w=1200&h=400&fit=crop') center/cover;
+      color: white;
+      padding: 120px 20px;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    .banner h1 {
+      font-size: 3.5em;
+      margin-bottom: 20px;
+      animation: fadeInDown 1s ease;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .banner p {
+      font-size: 1.5em;
+      margin-bottom: 30px;
+      animation: fadeInUp 1s ease 0.2s both;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    section h2 {
+      font-size: 2.5em;
+      margin-bottom: 30px;
+      color: #ff69b4;
+      text-align: center;
+    }
+
+    section > p {
+      text-align: center;
+      font-size: 1.1em;
+      margin-bottom: 30px;
+      color: #666;
+    }
+
+    button {
+      background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+      color: white;
+      border: none;
+      padding: 14px 35px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1.05em;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+    }
+
+    button:active {
+      transform: translateY(-1px);
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 320px;
+      margin: 20px auto;
+      padding: 30px;
+      transition: all 0.3s ease;
+      border-top: 5px solid #ff69b4;
+    }
+
+    .card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 8px 25px rgba(255, 105, 180, 0.2);
+    }
+
+    .card h3 {
+      color: #ff69b4;
+      margin-bottom: 15px;
+      font-size: 1.3em;
+    }
+
+    .card p {
+      color: #666;
+      line-height: 1.8;
+    }
+
+    .flex {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 40px 0;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.95em;
+      margin-top: 60px;
+    }
+
+    input, textarea {
+      width: 90%;
+      max-width: 500px;
+      padding: 12px;
+      margin: 12px auto;
+      border: 2px solid #ffb6c1;
+      border-radius: 8px;
+      font-size: 1em;
+      display: block;
+      transition: all 0.3s ease;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #ff69b4;
+      box-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+      transform: scale(1.02);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .status {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status.success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+
+    .status.error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      display: block;
+    }
+
+    .price-tag {
+      font-size: 2.5em;
+      color: #ff69b4;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2em;
+      }
+
+      .banner h1 {
+        font-size: 2.2em;
+      }
+
+      section h2 {
+        font-size: 1.8em;
+      }
+
+      nav {
+        gap: 15px;
+      }
+
+      nav a {
+        font-size: 0.9em;
+      }
+    }
+
+    .form-group {
+      margin: 15px 0;
+    }
+
+    .success-animation {
+      animation: pulse 0.6s ease;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>✨ SkinCare AI</h1>
+  <p>Seu assistente inteligente de cuidados com a pele 💆‍♀️</p>
+</header>
+
+<nav>
+  <a href="#inicio">Início</a>
+  <a href="#como-funciona">Como Funciona</a>
+  <a href="#premium">Premium</a>
+  <a href="#rotinas">Rotinas</a>
+  <a href="#pagamento">Pagamento</a>
+  <a href="#contato">Contato</a>
+</nav>
+
+<section id="inicio" class="banner">
+  <h1>Descubra o segredo da sua pele perfeita 🌸</h1>
+  <p>Tire uma foto e receba recomendações personalizadas de cuidados.</p>
+  <button onclick="scrollToSection('como-funciona')">Saiba Mais</button>
+</section>
+
+<section id="como-funciona">
+  <h2>Como Funciona</h2>
+  <p>Três passos simples para ter uma pele mais saudável</p>
+  <div class="flex">
+    <div class="card">
+      <h3>📸 Tire uma Foto</h3>
+      <p>O app analisa sua pele usando IA para detectar oleosidade, acne e manchas com precisão.</p>
+    </div>
+    <div class="card">
+      <h3>💡 Receba Dicas</h3>
+      <p>Com base na análise, o SkinCare AI recomenda produtos e rotinas ideais para você.</p>
+    </div>
+    <div class="card">
+      <h3>📈 Acompanhe sua Evolução</h3>
+      <p>Veja como sua pele melhora ao longo do tempo com relatórios e gráficos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="premium">
+  <h2>Plano Premium 💎</h2>
+  <p>Desbloqueie recursos exclusivos com nosso plano premium</p>
+  <div class="price-tag">R$ 10,90/mês</div>
+  <div class="flex">
+    <div class="card">
+      <h3>🔍 Análise Avançada</h3>
+      <p>Relatórios detalhados e recomendações dermatológicas personalizadas para sua pele.</p>
+    </div>
+    <div class="card">
+      <h3>🤖 Consultoria Inteligente</h3>
+      <p>Chatbot com dicas exclusivas e lembretes para sua rotina de cuidados diária.</p>
+    </div>
+    <div class="card">
+      <h3>🧴 Sugestões Premium</h3>
+      <p>Produtos dermatológicos de alta qualidade recomendados pela IA.</p>
+    </div>
+  </div>
+  <button onclick="scrollToSection('pagamento')">Assine Agora</button>
+</section>
+
+<section id="rotinas">
+  <h2>Rotinas de Cuidados 🧖‍♀️</h2>
+  <p>Confira uma rotina diária recomendada para manter sua pele saudável</p>
+  <div class="flex">
+    <div class="card">
+      <h3>⏰ 08:00 - Manhã</h3>
+      <p>
+        ✓ Lavar o rosto com sabonete neutro<br>
+        ✓ Passar gelo suavemente no rosto<br>
+        ✓ Aplicar protetor solar (FPS 30+)
+      </p>
+    </div>
+    <div class="card">
+      <h3>⏰ 12:00 - Meio-dia</h3>
+      <p>
+        ✓ Reaplicar protetor solar<br>
+        ✓ Usar água micelar para refrescar a pele<br>
+        ✓ Hidratante leve
+      </p>
+    </div>
+    <div class="card">
+      <h3>⏰ 18:00 - Tarde</h3>
+      <p>
+        ✓ Lavar o rosto novamente<br>
+        ✓ Aplicar hidratante leve<br>
+        ✓ Sérum anti-oxidante
+      </p>
+    </div>
+    <div class="card">
+      <h3>⏰ 22:00 - Noite</h3>
+      <p>
+        ✓ Limpeza profunda com sabonete facial<br>
+        ✓ Aplicar sérum nutritivo<br>
+        ✓ Finalizar com creme noturno
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="pagamento">
+  <h2>Pagamento 💳</h2>
+  <p>Ative seu plano Premium agora mesmo</p>
+  <div class="price-tag">R$ 10,90/mês</div>
+  <div class="form-group">
+    <p style="color: #666; margin-bottom: 20px;">Insira a chave de pagamento para ativar seu plano:</p>
+    <input type="text" id="chave" placeholder="Digite a chave aqui" maxlength="20">
+    <button onclick="validarPagamento()">Confirmar Pagamento</button>
+    <div id="status" class="status"></div>
+  </div>
+</section>
+
+<section id="contato">
+  <h2>Contato 📧</h2>
+  <p>Entre em contato conosco para dúvidas ou sugestões</p>
+  <form onsubmit="enviarFormulario(event)">
+    <div class="form-group">
+      <input type="text" id="nome" placeholder="Seu Nome" required>
+    </div>
+    <div class="form-group">
+      <input type="email" id="email" placeholder="Seu E-mail" required>
+    </div>
+    <div class="form-group">
+      <textarea id="mensagem" placeholder="Sua Mensagem" required></textarea>
+    </div>
+    <button type="submit">Enviar Mensagem</button>
+    <div id="statusContato" class="status"></div>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 SkinCare AI - Cuidados Inteligentes com a Pele ✨</p>
+  <p>Desenvolvido com ❤️ para sua beleza natural</p>
+</footer>
+
+<script>
+  // Animação de scroll para seções
+  const sections = document.querySelectorAll('section');
+
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  sections.forEach(section => {
+    observer.observe(section);
+  });
+
+  // Função para scroll suave
+  function scrollToSection(sectionId) {
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  // Validação de Pagamento
+  function validarPagamento() {
+    const chave = document.getElementById('chave').value.trim();
+    const statusDiv = document.getElementById('status');
+
+    if (!chave) {
+      statusDiv.textContent = '❌ Por favor, digite uma chave válida!';
+      statusDiv.className = 'status error';
+      return;
+    }
+
+    if (chave.length < 5) {
+      statusDiv.textContent = '❌ A chave deve ter pelo menos 5 caracteres!';
+      statusDiv.className = 'status error';
+      return;
+    }
+
+    // Simular validação
+    statusDiv.textContent = '⏳ Processando...';
+    statusDiv.className = 'status';
+
+    setTimeout(() => {
+      // Simular sucesso aleatório (80% de chance)
+      if (Math.random() > 0.2) {
+        statusDiv.innerHTML = '✅ Pagamento confirmado com sucesso!<br>Bem-vindo ao Premium!';
+        statusDiv.className = 'status success success-animation';
+        document.getElementById('chave').value = '';
+      } else {
+        statusDiv.textContent = '❌ Falha ao processar o pagamento. Tente novamente!';
+        statusDiv.className = 'status error';
+      }
+    }, 2000);
+  }
+
+  // Permitir validação com Enter
+  document.getElementById('chave')?.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      validarPagamento();
+    }
+  });
+
+  // Envio de Formulário
+  function enviarFormulario(event) {
+    event.preventDefault();
+
+    const nome = document.getElementById('nome').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mensagem = document.getElementById('mensagem').value.trim();
+    const statusDiv = document.getElementById('statusContato');
+
+    if (!nome || !email || !mensagem) {
+      statusDiv.textContent = '❌ Por favor, preencha todos os campos!';
+      statusDiv.className = 'status error';
+      return;
+    }
+
+    if (!isValidEmail(email)) {
+      statusDiv.textContent = '❌ Por favor, insira um e-mail válido!';
+      statusDiv.className = 'status error';
+      return;
+    }
+
+    statusDiv.textContent = '⏳ Enviando...';
+    statusDiv.className = 'status';
+
+    // Simular envio
+    setTimeout(() => {
+      statusDiv.innerHTML = `✅ Obrigado, ${nome}!<br>Sua mensagem foi enviada com sucesso. Responderemos em breve!`;
+      statusDiv.className = 'status success success-animation';
+
+      // Limpar formulário
+      document.querySelector('form').reset();
+
+      // Limpar mensagem após 5 segundos
+      setTimeout(() => {
+        statusDiv.textContent = '';
+        statusDiv.className = 'status';
+      }, 5000);
+    }, 1500);
+  }
+
+  // Validação de e-mail
+  function isValidEmail(email) {
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return regex.test(email);
+  }
+
+  // Carregar animações ao scroll
+  window.addEventListener('load', () => {
+    document.getElementById('inicio').classList.add('visible');
+  });
+</script>
+
+</body>
+</html>
